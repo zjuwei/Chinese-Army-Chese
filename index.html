@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>中国军棋 - Chinese Army Chess</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>⚔️ 中国军棋 <span class="subtitle">Chinese Army Chess</span></h1>
+    </header>
+
+    <div class="game-wrapper">
+      <div class="player-info red-info">
+        <div class="player-avatar">🔴</div>
+        <div class="player-name">红方 (你)</div>
+        <div class="piece-count">剩余: <span id="redCount">25</span></div>
+      </div>
+
+      <div class="board-container">
+        <canvas id="board" width="350" height="756"></canvas>
+      </div>
+
+      <div class="player-info blue-info">
+        <div class="player-avatar">🔵</div>
+        <div class="player-name">蓝方 (AI)</div>
+        <div class="piece-count">剩余: <span id="blueCount">25</span></div>
+      </div>
+    </div>
+
+    <div class="control-panel">
+      <div class="status-bar" id="statusBar">
+        <span id="statusText">请选择棋子并点击棋盘放置</span>
+      </div>
+
+      <!-- Piece tray for setup -->
+      <div class="piece-tray" id="pieceTray">
+        <div class="tray-title">棋子列表 (点击选择，再点击棋盘放置)</div>
+        <div class="tray-grid" id="trayGrid"></div>
+      </div>
+
+      <div class="action-buttons">
+        <button id="btnRandom" class="btn btn-secondary">🎲 随机布阵</button>
+        <button id="btnStart" class="btn btn-primary" disabled>⚔️ 开始战斗</button>
+        <button id="btnReset" class="btn btn-secondary">🔄 重新开始</button>
+      </div>
+
+      <div class="setup-hint" id="setupHint">
+        <p>📋 <strong>布阵规则：</strong></p>
+        <ul>
+          <li>军棋必须放在 <strong>大本营</strong>（后方标有🚩的位置）</li>
+          <li>地雷必须放在 <strong>后方两排</strong></li>
+          <li>炸弹<strong>不能</strong>放在第一排</li>
+          <li><strong>行营</strong>（⛺标记）内的棋子不会被攻击</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
